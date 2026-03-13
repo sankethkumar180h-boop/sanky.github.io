@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "secondary-fixed-dim": "#ffb77d",
+                "primary-fixed": "#ffdbd1",
+                "tertiary-fixed": "#ffe16d",
+                "on-error": "#690005",
+                "outline": "#ad887e",
+                "on-surface": "#e5e2e1",
+                "surface-container-lowest": "#0e0e0e",
+                "secondary-container": "#fd8b00",
+                "outline-variant": "#5d4038",
+                "on-primary-fixed": "#3b0900",
+                "surface-container-high": "#2a2a2a",
+                "error-container": "#93000a",
+                "on-tertiary": "#3a3000",
+                "surface-container": "#201f1f",
+                "primary-fixed-dim": "#ffb5a0",
+                "surface-dim": "#131313",
+                "on-surface-variant": "#e7bdb2",
+                "on-primary-container": "#541100",
+                "secondary-fixed": "#ffdcc3",
+                "surface-bright": "#393939",
+                "primary-container": "#ff5625",
+                "on-secondary-fixed-variant": "#6e3900",
+                "on-primary-fixed-variant": "#872000",
+                "tertiary": "#e9c400",
+                "surface-container-low": "#1c1b1b",
+                "background": "#131313",
+                "inverse-surface": "#e5e2e1",
+                "tertiary-fixed-dim": "#e9c400",
+                "on-tertiary-container": "#4c3f00",
+                "on-tertiary-fixed-variant": "#544600",
+                "secondary": "#ffb77d",
+                "surface": "#131313",
+                "error": "#ffb4ab",
+                "on-error-container": "#ffdad6",
+                "on-secondary-fixed": "#2f1500",
+                "inverse-on-surface": "#313030",
+                "primary": "#ffb5a0",
+                "on-background": "#e5e2e1",
+                "on-secondary-container": "#603100",
+                "on-primary": "#601400",
+                "on-tertiary-fixed": "#221b00",
+                "on-secondary": "#4d2600",
+                "tertiary-container": "#c9a900",
+                "surface-container-highest": "#353534",
+                "surface-tint": "#ffb5a0",
+                "inverse-primary": "#b12d00",
+                "surface-variant": "#353534"
+              },
+              fontFamily: {
+                "headline": ["Space Grotesk"],
+                "body": ["Plus Jakarta Sans"],
+                "label": ["Plus Jakarta Sans"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .neon-glow {
+            text-shadow: 0 0 10px rgba(255, 86, 37, 0.5);
+        }
+        .glass-nav {
+            background: rgba(19, 19, 19, 0.7);
+            backdrop-filter: blur(20px);
+        }
+        .rim-light {
+            box-shadow: inset 0 0 15px rgba(233, 196, 0, 0.1), 0 0 10px rgba(233, 196, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 glass-nav border-b border-outline-variant/20">
+<div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-fixed" style="font-variation-settings: 'FILL' 1;">skillet</span>
+</div>
+<span class="font-headline text-xl font-bold tracking-tight">Coastal Wok Street Kitchen</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#menu">Menu</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#about">Our Story</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#locations">Locations</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#contact">Contact</a>
+</div>
+<button class="bg-gradient-to-r from-primary to-primary-container text-on-primary font-bold px-6 py-2.5 rounded-lg text-sm tracking-wide hover:brightness-110 transition-all">
+                Order Now
+            </button>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Sizzling wok cooking noodles in a night market" class="w-full h-full object-cover opacity-40" data-alt="Close up of sizzling street noodles in a wok" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALZ3-D6-KiuPIZcV6g7X8iSg_9PoNkzMi9V4Bo9MphwHwZdaCW77ezqeD0Nl4lLN6eHJhuZf0nAzmKEVzh2Wl5M7GpQyYzZMAU-PsKlM06G-O_BvxR89YIazgxRPfER9jAvYFB4oBDfGtjFNWk6uAqnFx-RhxUQbT5-awD8zRrdwBSdDFvN5lSryFW_AXHRoblWUSV3DUuBhifWNtS3h_KxUue7BNfl8C3UaytxoHOS9JpAUhrH0hgfPa0F9fIy0hARHM5hjomN40"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+<div class="space-y-8">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container/20 border border-secondary/30 text-secondary text-xs font-bold uppercase tracking-widest">
+<span class="material-symbols-outlined text-sm">local_fire_department</span>
+                    Now Serving Hot
+                </div>
+<h1 class="text-6xl md:text-8xl font-bold leading-[0.9] tracking-tighter neon-glow">
+                    Where <span class="text-primary italic">Coastal Spice</span> Meets the Wok.
+                </h1>
+<p class="text-on-surface-variant text-lg md:text-xl max-w-md leading-relaxed">
+                    The heat of the street meets the soul of the coast. Authentic Mangalorean flavors tossed in high-heat woks.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-gradient-to-r from-primary to-primary-container text-on-primary font-bold px-8 py-4 rounded-xl text-lg flex items-center justify-center gap-2 hover:scale-105 transition-transform">
+                        View Menu
+                        <span class="material-symbols-outlined">restaurant_menu</span>
+</button>
+<button class="bg-surface-bright text-on-surface font-bold px-8 py-4 rounded-xl text-lg flex items-center justify-center gap-2 hover:bg-surface-container-highest transition-colors">
+                        Order on WhatsApp
+                        <span class="material-symbols-outlined text-green-500">chat</span>
+</button>
+</div>
+</div>
+<div class="relative hidden md:block">
+<div class="relative z-20 transform rotate-3 hover:rotate-0 transition-transform duration-500">
+<img alt="Stir fry noodles" class="rounded-2xl shadow-2xl border-4 border-surface-container-highest" data-alt="Delicious stir fried noodles with vegetables and shrimp" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCosp-_vcAvbVcaEvFwfHcQUCjItNfcOxapVTOOcofBTOMHNBZKxlaOtQ2-ebU9FwwcmzkFU3M0x0hNrC1sDAwsDBOccPS-nCiTcQS0T_wgkPe7eieWFUMXzwJgUy9FCUKBnBMrkJI7y8FcuOw0mY5cXsgTe9mAY2i5QLcfto-IjTwDuwcJRTBHb-9rKOMbo2lg4rZ7T2xM8ywQdQoopuG2q3Icl_N6ksswXyn5ns1QhOQ2lwE1XvMtTcGZVeszUk-oQb0thQui-yY"/>
+<div class="absolute -bottom-6 -right-6 bg-tertiary text-on-tertiary font-headline font-black p-6 rounded-2xl transform -rotate-6 shadow-xl">
+                        BEST IN TOWN
+                    </div>
+</div>
+<div class="absolute -top-10 -left-10 w-64 h-64 bg-primary/20 rounded-full blur-3xl -z-10"></div>
+</div>
+</div>
+</section>
+<!-- Popular Dishes (Bento Grid) -->
+<section class="py-24 px-6 max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+<div class="max-w-xl">
+<h2 class="text-4xl md:text-6xl font-bold tracking-tight mb-4 uppercase">Crowd <span class="text-tertiary">Favorites</span></h2>
+<p class="text-on-surface-variant">Selected by the street, perfected by the coast. These are the flavors that keep the line long.</p>
+</div>
+<div class="hidden md:block w-32 h-1 bg-primary/30 rounded-full mb-4"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-auto md:h-[800px]">
+<!-- Main Featured -->
+<div class="md:col-span-7 relative group overflow-hidden rounded-xl bg-surface-container rim-light">
+<img alt="Schezwan Chicken Noodles" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700" data-alt="Spicy schezwan chicken noodles with vibrant red chili" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSuEgqgU5n77_hOKigsdfNPXeUkCRhS-rdKycwUQX_AfUEVJCjeoYblG27JMOTgH3UmUfilgG4Re3FPenoVzl0oHE7vU-CvwpqQMw0oUT0-CtTTR3X_tEcbxPDtx9QyxZtuRg_iL0n0bzrPHU4MrwUGrLw1OQXIizsEmsaMA8V94Tb7l_8d4cZL9zcJclS4uTeZ3KQXy-oxgT6xs7iAa_K9VUqt8KDI1lTGinpeqr_0rsm5-HPCT2sVxnLQyML0BJv1cIbSre7Whg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent p-8 flex flex-col justify-end">
+<span class="bg-primary text-on-primary w-fit px-3 py-1 rounded text-xs font-bold mb-3">BEST SELLER</span>
+<h3 class="text-3xl font-bold mb-2">Schezwan Chicken Noodles</h3>
+<p class="text-on-surface-variant max-w-sm mb-4">Hand-pulled noodles tossed in house-made fiery schezwan sauce and farm-fresh chicken.</p>
+<span class="text-tertiary font-headline text-2xl">₹180</span>
+</div>
+</div>
+<!-- Side Item 1 -->
+<div class="md:col-span-5 relative group overflow-hidden rounded-xl bg-surface-container-high">
+<img alt="Mangalore Fish Fry" class="w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-700" data-alt="Crispy golden mangalore fish fry with curry leaves" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqxvwB7HA8tXfujcwinKSV79_ofh0vWI2ZZ2WC3PxIy1gqe73fz70zd9Eg9I-y8zSBa7lsgHEG35ad621fQSC4TVKBxqK1lsnJGfNEJ21CDBrOLzxaGZ4GDE98hVVkv6sbEUyb9f9TKOWzY6XZU_yoWY3lYMXuMc4__ygrwDFfkL17YCNfF245ZRzbTJMyCBvN3cy9XSTySV_G1rcX1TNorndGieOHwwSm0tDRkfKGDPggLZ-sI1KfNpLJHj5CTVZ8JPMi0ATmu2E"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent p-6 flex flex-col justify-end">
+<h3 class="text-2xl font-bold mb-1">Mangalore Fish Fry</h3>
+<span class="text-tertiary font-headline text-xl">₹240</span>
+</div>
+</div>
+<!-- Side Item 2 -->
+<div class="md:col-span-5 relative group overflow-hidden rounded-xl bg-surface-container-low">
+<img alt="Gobi Manchurian" class="w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-700" data-alt="Classic street style crispy Gobi Manchurian" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpp5H2DemQ0RpGBCtKaVw1psh7UNT3LcAro04rEK7UX-qhxVVefIUcipbfEbgej6Q10QXSHOgSOSkRuB4o8u7k_TUx_4Pmohg8z0odI_L6QqqhLhiqWQnNn2xhVW5I3xpGuYdh2YX-hf-OaFOPEkfHYvdss3WDXOUr4ZEwqtE4oFMpYEb3sN6erQ9ukp08Io8h4JbWJtKypJkQL-zz8BVnwUsqE6WSqBlcKi0NW0Rdnef0s--iqmKlt4RQOsLATBdIHZzAHd23vv0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent p-6 flex flex-col justify-end">
+<h3 class="text-2xl font-bold mb-1">Gobi Manchurian</h3>
+<span class="text-tertiary font-headline text-xl">₹140</span>
+</div>
+</div>
+<!-- Side Item 3 -->
+<div class="md:col-span-7 relative group overflow-hidden rounded-xl bg-surface-container-highest">
+<img alt="Neer Dosa with Chicken Sukka" class="w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-700" data-alt="Soft lacey Neer Dosa served with spicy Chicken Sukka" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDiKmsv9HdlUiaRBxrUsy-WkTWbF8F1TmXrndfLDhEZPQIuh0dPeJWhASWcJ5rqEdzG_8Ir6DnwCYgJofzekCCHX_M61xGEyjkwn3QD5ix8LxKImM2mVTUyjqlvtY2VRDL4dUSM8fa9xicem9Ja3yKgRZygmgKQj5mXX0zfB-rAdbiUJLhQWw1Ioe35YX-lBSK_0pN9OiwGF1Hgb0GnsFz0-LK8jvYl1woVOMbOeSj0cU7fRCi9f6HZWVH0ZBSKU8-0U6BTlQX77s"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent p-8 flex flex-col justify-end">
+<h3 class="text-3xl font-bold mb-2">Neer Dosa &amp; Chicken Sukka</h3>
+<p class="text-on-surface-variant max-w-sm mb-4">Paper-thin rice crepes served with traditional Mangalorean dry-roasted chicken.</p>
+<span class="text-tertiary font-headline text-2xl">₹220</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Menu Tabs -->
+<section class="bg-surface-container-low py-24" id="menu">
+<div class="max-w-7xl mx-auto px-6">
+<h2 class="text-5xl font-bold mb-12 text-center">THE WOK <span class="text-primary">ROSTER</span></h2>
+<div class="flex flex-wrap justify-center gap-4 mb-16">
+<button class="px-8 py-3 rounded-full bg-primary text-on-primary font-bold transition-all">Indo-Chinese Wok</button>
+<button class="px-8 py-3 rounded-full bg-surface-bright text-on-surface font-bold hover:bg-surface-container-highest transition-all">Coastal Karnataka</button>
+<button class="px-8 py-3 rounded-full bg-surface-bright text-on-surface font-bold hover:bg-surface-container-highest transition-all">Street Combos</button>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Menu Item -->
+<div class="bg-surface p-6 rounded-2xl border border-outline-variant/10 hover:border-primary/30 transition-all group">
+<div class="flex justify-between items-start mb-4">
+<h4 class="text-xl font-bold group-hover:text-primary transition-colors">Triple Schezwan Rice</h4>
+<span class="text-tertiary font-bold">₹220</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4">Fried rice, noodles, and crispy bits served with a spicy gravy. A street feast.</p>
+<div class="flex gap-2">
+<span class="bg-error-container/20 text-error px-2 py-1 rounded text-[10px] font-bold uppercase tracking-tighter">SPICY</span>
+<span class="bg-surface-container-highest text-on-surface-variant px-2 py-1 rounded text-[10px] font-bold uppercase tracking-tighter">MUST TRY</span>
+</div>
+</div>
+<!-- Menu Item -->
+<div class="bg-surface p-6 rounded-2xl border border-outline-variant/10 hover:border-primary/30 transition-all group">
+<div class="flex justify-between items-start mb-4">
+<h4 class="text-xl font-bold group-hover:text-primary transition-colors">Paneer Ghee Roast</h4>
+<span class="text-tertiary font-bold">₹190</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4">Cubed paneer tossed in slow-cooked Kundapur style ghee roast masala.</p>
+<div class="flex gap-2">
+<span class="bg-tertiary-container/20 text-tertiary px-2 py-1 rounded text-[10px] font-bold uppercase tracking-tighter">VEG</span>
+</div>
+</div>
+<!-- Menu Item -->
+<div class="bg-surface p-6 rounded-2xl border border-outline-variant/10 hover:border-primary/30 transition-all group">
+<div class="flex justify-between items-start mb-4">
+<h4 class="text-xl font-bold group-hover:text-primary transition-colors">Crispy Thread Chicken</h4>
+<span class="text-tertiary font-bold">₹180</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4">Crunchy noodle-wrapped chicken strips fried to a perfect golden brown.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-24 max-w-7xl mx-auto px-6 overflow-hidden" id="about">
+<div class="grid md:grid-cols-2 gap-16 items-center">
+<div class="relative">
+<div class="absolute -top-4 -left-4 w-full h-full border-4 border-secondary/20 rounded-2xl -z-10"></div>
+<img alt="Chef at work" class="rounded-2xl shadow-2xl grayscale hover:grayscale-0 transition-all duration-700" data-alt="Chef skillfully tossing food in a large iron wok with fire" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSQGiDijV1ixXt5MNmpvFBu8cCmAhGFsL1l8pNAkzfxEB1zJpbZPv2tgvjUJ3a27Ter8pwHfMeOzc_9H0r6XSAVQSULyTXvH1XkIBCgUtRT1E5Q7fkZbvfQH_oP_50iVd_p8eQ3HabdKSELou8YJA3M58r6jvEFG0tL9qdEV2LOBo8JbiSfUmHm0QYSXoUgIHj-6uv0UOzCWpSOTpBKwUX3uI-5gg3gAyHhwzTYF94jzOFO5LYQj-EeIlERzpbAsdFOHV7v2zdZ9o"/>
+<div class="absolute -bottom-8 -right-8 bg-surface-container-highest p-8 rounded-2xl border border-outline-variant max-w-[250px]">
+<p class="italic text-lg text-on-surface leading-snug">"Bringing the Mangalore seaside to the city streets."</p>
+<p class="mt-4 font-bold text-primary">— Arjun, Founder</p>
+</div>
+</div>
+<div class="space-y-6">
+<h2 class="text-4xl md:text-6xl font-bold uppercase tracking-tight">Our <span class="text-secondary">Heat</span></h2>
+<p class="text-xl text-on-surface leading-relaxed">
+                    Started by a young foodie from the coast of Karnataka, Coastal Wok was born out of a late-night craving for spicy chicken sukka and buttery fried rice. 
+                </p>
+<p class="text-on-surface-variant">
+                    We don't do "mild." We don't do "fancy." We do real, high-impact street food using a seasoned iron wok and a family spice recipe that's been guarded for decades. Every dish is a tribute to the chaotic, delicious nights of coastal street markets.
+                </p>
+<div class="grid grid-cols-2 gap-8 pt-6">
+<div>
+<span class="text-3xl font-bold text-tertiary font-headline">50+</span>
+<p class="text-xs uppercase tracking-widest text-on-surface-variant mt-1">Secret Spices</p>
+</div>
+<div>
+<span class="text-3xl font-bold text-tertiary font-headline">200k+</span>
+<p class="text-xs uppercase tracking-widest text-on-surface-variant mt-1">Woks Tossed</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Location & Hours -->
+<section class="bg-surface-container py-24" id="locations">
+<div class="max-w-7xl mx-auto px-6 grid md:grid-cols-12 gap-12">
+<div class="md:col-span-4 flex flex-col justify-center">
+<h2 class="text-4xl font-bold mb-8">FIND THE <span class="text-primary">WOK</span></h2>
+<div class="space-y-8">
+<div class="flex gap-4">
+<div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">location_on</span>
+</div>
+<div>
+<h4 class="font-bold text-lg">Indiranagar 12th Main</h4>
+<p class="text-on-surface-variant text-sm">Near the metro station, every night.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-12 h-12 bg-secondary/20 rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary">schedule</span>
+</div>
+<div>
+<h4 class="font-bold text-lg">Wok Hours</h4>
+<p class="text-on-surface-variant text-sm">Mon - Sun: 6 PM - 1 AM</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-12 h-12 bg-tertiary/20 rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary">celebration</span>
+</div>
+<div>
+<h4 class="font-bold text-lg">Pop-ups</h4>
+<p class="text-on-surface-variant text-sm">Follow Instagram for weekend festival spots.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="md:col-span-8 h-[500px] rounded-3xl overflow-hidden relative border border-outline-variant/30">
+<div class="absolute inset-0 bg-surface-container-highest flex items-center justify-center">
+<img alt="Map view" class="w-full h-full object-cover grayscale opacity-50" data-alt="Dark stylized map showing city streets of Bangalore" data-location="Bangalore" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAWR56LxorA8OhOBpwwbaPGf9VaHm2YsxMk1KHP1MCQ7iH6D1Wj28wplqrzRewTSAp5BLWM1npvs9fBzq482vjqUJ0bWwDb5bBYcKmMG8wrgiMNdUEK8mgQRXHjCSkIr8xEnAi_PQFVOZ_PIgahp28Qf8l8_vadfBHxUXiddgKvPrkrtJSOS18dcXv40qdC5FGNv60hj2F01t9RAH9frOwPvOu2v4bhnSJGfyiVyj2G480piuaJKJWtfAgKLVGzc32NFOdmfZNdKc"/>
+<div class="absolute flex flex-col items-center">
+<div class="w-10 h-10 bg-primary rounded-full animate-ping absolute"></div>
+<div class="w-6 h-6 bg-primary rounded-full relative border-4 border-background"></div>
+<div class="bg-surface p-3 rounded-lg border border-primary mt-4 shadow-2xl">
+<p class="text-xs font-bold text-on-surface">COASTAL WOK IS HERE</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Reviews -->
+<section class="py-24 px-6 overflow-hidden">
+<h2 class="text-center text-4xl font-bold mb-16">WHAT THEY'RE <span class="text-secondary">SCREAMING</span></h2>
+<div class="flex gap-8 overflow-x-auto pb-8 snap-x no-scrollbar">
+<div class="min-w-[300px] md:min-w-[400px] bg-surface-container-high p-8 rounded-2xl snap-center rim-light">
+<div class="flex gap-1 text-tertiary mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-lg font-medium mb-6 leading-relaxed">"The Ghee Roast is illegal. I've been coming here every Friday for 3 months and I still dream about it."</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-surface-container-highest rounded-full"></div>
+<div>
+<p class="font-bold text-sm text-on-surface">Vikram R.</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Local Guide</p>
+</div>
+</div>
+</div>
+<!-- More Reviews -->
+<div class="min-w-[300px] md:min-w-[400px] bg-surface-container-high p-8 rounded-2xl snap-center">
+<div class="flex gap-1 text-tertiary mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-lg font-medium mb-6 leading-relaxed">"Proper street vibe. The Chicken Sukka with Neer Dosa is exactly like what I get back home in Mangalore."</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-surface-container-highest rounded-full"></div>
+<div>
+<p class="font-bold text-sm text-on-surface">Priya M.</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Coastal Native</p>
+</div>
+</div>
+</div>
+<div class="min-w-[300px] md:min-w-[400px] bg-surface-container-high p-8 rounded-2xl snap-center">
+<div class="flex gap-1 text-tertiary mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-lg font-medium mb-6 leading-relaxed">"Fast, hot, and spicy. Best schezwan rice in Indiranagar. PERIOD."</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-surface-container-highest rounded-full"></div>
+<div>
+<p class="font-bold text-sm text-on-surface">Rahul S.</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Office Goer</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest pt-20 pb-12 border-t border-outline-variant/10" id="contact">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid md:grid-cols-4 gap-12 mb-16">
+<div class="col-span-2 space-y-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-on-primary" style="font-variation-settings: 'FILL' 1;">skillet</span>
+</div>
+<span class="font-headline text-2xl font-bold">Coastal Wok</span>
+</div>
+<p class="text-on-surface-variant max-w-sm">Serving the fiercest woks and freshest coastal flavors since 2021. Join the tribe.</p>
+</div>
+<div>
+<h5 class="font-bold uppercase tracking-widest text-xs text-primary mb-6">Explore</h5>
+<ul class="space-y-4 text-on-surface-variant text-sm">
+<li><a class="hover:text-on-surface transition-colors" href="#menu">Menu</a></li>
+<li><a class="hover:text-on-surface transition-colors" href="#about">Our Story</a></li>
+<li><a class="hover:text-on-surface transition-colors" href="#locations">Locations</a></li>
+<li><a class="hover:text-on-surface transition-colors" href="#">Privacy Policy</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold uppercase tracking-widest text-xs text-primary mb-6">Socials</h5>
+<ul class="space-y-4 text-on-surface-variant text-sm">
+<li><a class="hover:text-on-surface transition-colors" href="#">Instagram</a></li>
+<li><a class="hover:text-on-surface transition-colors" href="#">Facebook</a></li>
+<li><a class="hover:text-on-surface transition-colors" href="#">Twitter</a></li>
+<li><a class="hover:text-on-surface transition-colors" href="#">LinkedIn</a></li>
+</ul>
+</div>
+</div>
+<div class="pt-12 border-t border-outline-variant/10 flex flex-col md:flex-row justify-between gap-6 text-sm text-on-surface-variant">
+<p>© 2024 Coastal Wok Street Kitchen. All rights reserved.</p>
+<div class="flex gap-6">
+<span>Designed for the Night Market</span>
+<span>Hand-crafted in Bangalore</span>
+</div>
+</div>
+</div>
+</footer>
+<!-- FAB -->
+<div class="fixed bottom-8 right-8 z-[100]">
+<button class="bg-green-600 hover:bg-green-500 text-white font-bold flex items-center gap-3 px-6 py-4 rounded-full shadow-[0_10px_40px_-10px_rgba(22,163,74,0.5)] transition-all hover:scale-105 active:scale-95 group">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span>
+<span class="hidden md:inline">Order on WhatsApp</span>
+</button>
+</div>
+</body></html>
